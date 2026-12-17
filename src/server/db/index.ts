@@ -30,15 +30,4 @@ export function getDb(): Database {
   return instance;
 }
 
-/**
- * Tests only: use another Drizzle Postgres database (for example an in-memory PGlite)
- * instead of Neon. Has no effect once the app has connected.
- */
-export function setDbForTesting(db: unknown) {
-  if (process.env.NODE_ENV === 'production') {
-    throw new Error('setDbForTesting cannot be used in production');
-  }
-  instance = db as Database;
-}
-
 export { schema };

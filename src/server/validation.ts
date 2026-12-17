@@ -30,9 +30,6 @@ const text = (field: string, max: number) =>
     .min(1, `${field} is required`)
     .max(max, `${field} must be ${max} characters or fewer`);
 
-/** Path ids are UUIDs. Anything else can't exist, so routes answer 404 for it. */
-export const idParam = z.uuid();
-
 /* ----------------------------- budgets ----------------------------- */
 
 const budgetFields = {
@@ -106,6 +103,15 @@ const checkPeriod = (q: { month?: string; from?: string; to?: string }, ctx: z.R
   }
 };
 
+/** Budget insights: optional dates inside the budget, and the caller's today for the pace figures. */
+export const insightsQuery = z
+  .object({ month: month.optional(), from: isoDate.optional(), to: isoDate.optional(), today: isoDate.optional() })
+  .superRefine(checkPeriod);
+/** Transactions Analysis: a period is required, since pace needs a start and an end. */
+export const periodInsightsQuery = z
+  .object({ ...expenseFilters, today: isoDate.optional() })
+  .superRefine(checkPeriod)
+  .refine((q) => q.month || (q.from && q.to), { message: 'Send a month or from/to', path: ['month'] });
 export const summaryQuery = z.object(entryFilters).superRefine(checkPeriod);
 export const incomeListQuery = listQuery.extend(entryFilters).superRefine(checkPeriod);
 export const expenseFilterQuery = z.object(expenseFilters).superRefine(checkPeriod);
@@ -129,9 +135,6 @@ const incomeFields = {
 /** POST /incomes */
 export const createIncomeBody = z.object({ ...incomeFields, budgetId: budgetLink });
 
-/** POST /budgets/:id/incomes. Without a date, the server uses today (moved into the budget's dates). */
-export const createBudgetIncomeBody = z.object({ ...incomeFields, date: isoDate.optional() });
-
 const incomeUpdateFields = {
   name: incomeFields.name.optional(),
   amount: nairaAmount.optional(),
@@ -144,9 +147,6 @@ export const updateIncomeBody = z
   .object({ ...incomeUpdateFields, budgetId: budgetLink })
   .refine(hasAnyField, 'Nothing to update');
 
-/** PUT /budgets/:id/incomes/:incomeId. The budget link is changed through PATCH /incomes/:id. */
-export const updateBudgetIncomeBody = z.object(incomeUpdateFields).refine(hasAnyField, 'Nothing to update');
-
 /* ----------------------------- expenses ---------------------------- */
 
 const expenseFields = {
@@ -154,9 +154,6 @@ const expenseFields = {
   amount: nairaAmount,
   date: isoDate,
 };
-
-/** POST /budgets/:id/categories/:categoryId/expenses */
-export const createExpenseBody = z.object(expenseFields);
 
 /** POST /expenses */
 export const createStandaloneExpenseBody = z.object({
@@ -176,9 +173,6 @@ const expenseUpdateFields = {
 export const updateStandaloneExpenseBody = z
   .object({ ...expenseUpdateFields, budgetId: budgetLink })
   .refine(hasAnyField, 'Nothing to update');
-
-/** PATCH /budgets/:id/expenses/:expenseId */
-export const updateExpenseBody = z.object(expenseUpdateFields).refine(hasAnyField, 'Nothing to update');
 
 /* ---------------------------- categories --------------------------- */
 

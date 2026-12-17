@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  budgetPace,
+  busiestWeekday,
   MAX_NAIRA,
   NEAR_LIMIT_RATIO,
   budgetTotals,
@@ -298,5 +300,69 @@ describe('dateToIso', () => {
       const local = new Date(Date.parse(iso) + offsetHours * 3_600_000);
       expect(local.toISOString().slice(0, 10)).toBe('2026-11-03');
     }
+  });
+});
+
+describe('budgetPace', () => {
+  const base = { startDate: '2026-12-01', endDate: '2026-12-31', totalIncome: 200_000, totalExpense: 104_000 };
+
+  it('works out pace, safe per day and the projection mid-period', () => {
+    expect(budgetPace({ ...base, today: '2026-12-12' })).toEqual({
+      status: 'in-progress',
+      daysTotal: 31,
+      daysElapsed: 12,
+      daysLeft: 20,
+      timePercent: 38.7,
+      spentPercent: 52,
+      dailyAverage: 8667,
+      safePerDay: 4800,
+      projectedTotal: 268667,
+    });
+  });
+
+  it('counts the first and last day as in progress', () => {
+    expect(budgetPace({ ...base, today: '2026-12-01' })).toMatchObject({ daysElapsed: 1, daysLeft: 31 });
+    expect(budgetPace({ ...base, today: '2026-12-31' })).toMatchObject({ daysElapsed: 31, daysLeft: 1, safePerDay: 96_000 });
+  });
+
+  it('has no projection before the period starts', () => {
+    expect(budgetPace({ ...base, today: '2026-11-20' })).toMatchObject({
+      status: 'not-started',
+      daysElapsed: 0,
+      timePercent: 0,
+      projectedTotal: null,
+      safePerDay: 3096,
+    });
+  });
+
+  it('has nothing left to spend per day once the period is over', () => {
+    expect(budgetPace({ ...base, today: '2027-01-05' })).toMatchObject({
+      status: 'finished',
+      daysLeft: 0,
+      timePercent: 100,
+      safePerDay: null,
+      projectedTotal: 104_000,
+    });
+  });
+
+  it('never suggests a negative daily amount when overspent', () => {
+    expect(budgetPace({ ...base, totalExpense: 250_000, today: '2026-12-12' }).safePerDay).toBe(0);
+  });
+});
+
+describe('busiestWeekday', () => {
+  it('picks the weekday with the most spending', () => {
+    expect(
+      busiestWeekday([
+        { date: '2026-12-05', amount: 3000 }, // Saturday
+        { date: '2026-12-07', amount: 4000 }, // Monday
+        { date: '2026-12-12', amount: 2000 }, // Saturday
+      ]),
+    ).toEqual({ day: 'Saturday', amount: 5000 });
+  });
+
+  it('returns null when there is only one weekday to look at', () => {
+    expect(busiestWeekday([{ date: '2026-12-05', amount: 3000 }])).toBeNull();
+    expect(busiestWeekday([])).toBeNull();
   });
 });

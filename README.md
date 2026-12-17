@@ -107,6 +107,7 @@ Open http://localhost:3000 and sign in with the demo account, or create your own
 | Command | What it does |
 |---|---|
 | `npm run dev` | Start the development server |
+| `npm run dev:turbo` | Start the development server with Turbopack (faster page compiles) |
 | `npm run build` | Production build (includes type checks) |
 | `npm start` | Serve the production build |
 | `npm test` | Run the Vitest tests once |
@@ -123,16 +124,28 @@ Open http://localhost:3000 and sign in with the demo account, or create your own
 drizzle/                 SQL migrations (commit these)
 scripts/seed.ts          Demo data command
 src/
-  app/
-    (onboarding)/        Login and terms pages
-    (dashboard)/         Signed-in pages: home, transactions, budgets, budget details, settings
+  app/                   Routes only (pages, layouts, API routes)
+    (auth)/              Login and terms pages
+    (app)/               Signed-in pages: home, transactions, budgets, budget details, settings, analytics, reports
     api/auth/            Better Auth endpoints
     api/v1/              JSON API used by the UI
-    _components/         Shared UI: drawers, modals, navigation, charts
-      transactions/      Expense and income lists, filters and forms shared by every page
+  features/              Code for one area of the app: components/, hooks/, and its API calls or store
+    auth/                Login, sign-up, password change, signed-in user store
+    budgets/             Budget list and table, create and delete dialogs, budget hooks
+    entries/             Expenses and income: lists, forms, period picker, amount cards
+    categories/          Category forms, picker and hooks
+    analytics/           Store and helpers used by the Analytics pages
+  components/
+    ui/                  Generic building blocks: buttons, inputs, drawers, modals, loaders
+    layout/              Header, side and bottom navigation, page wrapper
+    charts/              Spending chart
   lib/
+    api-client.ts        Axios instance for /api/v1
+    query-client.tsx     React Query setup
+    format.ts            Money, dates and periods
     budget-math.ts       Totals, overspend rules and percentages (with tests)
     auth-client.ts       Better Auth browser client
+  types/                 Shared TypeScript types
   server/
     auth.ts              Better Auth configuration
     db/                  Drizzle schema and Neon connection
@@ -142,19 +155,22 @@ src/
   middleware.ts          Redirects between signed-in and signed-out pages
 ```
 
+Feature code can import from `components/`, `lib/` and `types/`. `lib/`, `types/` and `components/ui/` never import from `features/`. The one exception is `components/layout/`, which reads the signed-in user from `features/auth`.
+
 ## How the API works
 
 - Every `/api/v1` route checks the Better Auth session first and returns `401` without one.
 - The user is always taken from the session cookie, never from the request. Every query is filtered by that user, so another user's records return `404`.
 - Request bodies, query strings and ids are validated with Zod. Invalid input returns `400` with a list of field errors.
 - Responses use one format: `{ success, message, code, returnStatus, data }`.
+- `from` and `to` (YYYY-MM-DD) must be sent together, `from` must not be after `to`, and they can't be combined with `month`.
 - Main routes:
 
 | Route | What it does |
 |---|---|
-| `GET, POST /api/v1/expenses` | List (filters: `month=YYYY-MM`, `budgetId` or `budgetId=none`, `categoryId`) and add |
+| `GET, POST /api/v1/expenses` | List (filters: `month=YYYY-MM` or a `from`/`to` date range, `budgetId` or `budgetId=none`, `categoryId`) and add |
 | `PATCH, DELETE /api/v1/expenses/:id` | Edit (`budgetId: null` takes it out of its budget) and delete |
-| `GET, POST /api/v1/incomes` | List (filters: `month`, `budgetId`) and add. `frequency` is `regular` (default) or `one_off` |
+| `GET, POST /api/v1/incomes` | List (filters: `month` or `from`/`to`, `budgetId`) and add. `frequency` is `regular` (default) or `one_off` |
 | `PATCH, DELETE /api/v1/incomes/:id` | Edit and delete |
 | `GET /api/v1/expenses/distribution` | Spending by category, same filters |
 | `GET /api/v1/summary` | Income, spent and balance, same filters |

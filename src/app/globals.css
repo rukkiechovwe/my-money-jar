@@ -66,12 +66,18 @@
   }
 }
 
-html,
+/*
+ * Only the page itself scrolls. Giving body its own overflow made it a second
+ * scroll box, and with overscroll-behavior on it the mouse wheel stopped there
+ * instead of scrolling the page.
+ */
+html {
+  overscroll-behavior-y: none;
+}
+
 body {
-  overscroll-behavior: none;
   margin: 0;
   padding: 0;
-  overflow-y: auto;
 }
 
 @media (prefers-color-scheme: dark) {

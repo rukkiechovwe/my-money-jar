@@ -2,8 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { NextUIProvider } from '@nextui-org/system';
 import { Toaster } from 'react-hot-toast';
 import { sans } from '@/fonts';
-import ReactQueryProvider from './ReactQueryProvider';
-import 'react-toastify/dist/ReactToastify.css';
+import ReactQueryProvider from '@/lib/query-client';
+import OfflineBanner from '@/components/layout/OfflineBanner';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -25,6 +25,7 @@ export default function RootLayout({
       <body className="font-sans bg-white text-black-800 min-h-screen antialiased">
         <NextUIProvider className="w-full">
           <Toaster position="top-right" reverseOrder={false} />
+          <OfflineBanner />
           <ReactQueryProvider>
             {children}
           </ReactQueryProvider>

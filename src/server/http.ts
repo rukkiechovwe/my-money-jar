@@ -129,10 +129,20 @@ type Handler<P> = (ctx: {
 export function withAuth<P = Record<string, never>>(handler: Handler<P>) {
   return async (request: Request, context: { params: P }) => {
     try {
-      const session = await getAuth().api.getSession({ headers: request.headers });
-      if (!session) return fail(401, 'Please sign in to continue');
+      // With the session cookie cache on, this reads the signed cookie instead of the
+      // database. When it does read the database, Better Auth returns a fresh cache
+      // cookie in `headers`, which is passed on so the next calls stay fast.
+      const { headers: authHeaders, response: session } = await getAuth().api.getSession({
+        headers: request.headers,
+        returnHeaders: true,
+      });
+      const withAuthCookies = (response: Response) => {
+        for (const cookie of authHeaders.getSetCookie()) response.headers.append('set-cookie', cookie);
+        return response;
+      };
+      if (!session) return withAuthCookies(fail(401, 'Please sign in to continue'));
       const { id, name, email } = session.user;
-      return await handler({ request, user: { id, name, email }, params: context.params });
+      return withAuthCookies(await handler({ request, user: { id, name, email }, params: context.params }));
     } catch (error) {
       if (error instanceof HttpError) return fail(error.status, error.message, error.errors);
       // Log only the error type, code and message: never SQL parameters, request

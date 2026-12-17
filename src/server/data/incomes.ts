@@ -60,11 +60,6 @@ export async function listIncomes(userId: string, filter: EntryFilter, page: num
   };
 }
 
-/** Every income for a filter, without pages (the budget page's income tab). */
-export async function listAllIncomes(userId: string, filter: EntryFilter) {
-  const rows = await selectWithBudget(userId, filter);
-  return rows.map((r) => incomeView(r.income, r.budget));
-}
 
 export async function createIncome(
   userId: string,
