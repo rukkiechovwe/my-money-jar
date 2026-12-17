@@ -1,0 +1,42 @@
+TODO — features to build later
+==============================
+
+1. Forgot password flow
+   - "Forgot password?" link on the login page.
+   - Page that asks for an email and always replies "If an account uses that
+     email, we've sent a reset link" (never reveals which emails exist).
+   - Email with a reset link that expires (about 1 hour), sent through an email
+     service (Resend, Postmark, ...). Decide which one first. Its API key goes
+     in .env only, with a placeholder name in .env.example.
+   - Reset page: new password twice (8-128 characters), then back to sign in.
+     Signs the user out of other devices.
+   - Use Better Auth's built-in password reset (src/server/auth.ts).
+   - Until then: `npm run user:reset-password` sets a new password from the terminal.
+
+2. Suggested budget split (default budget from standard percentages)
+   - When creating a budget, the user enters a total (e.g. ₦100,000).
+   - The app suggests an amount for each category from standard percentages,
+     e.g. for a monthly budget:
+       Savings, Subscriptions, Food/Groceries, House supplies, Transportation,
+       Electricity, ... (final list and percentages to be agreed)
+   - Every suggested amount can be edited before saving; show what is left
+     unassigned (or over) as the user edits.
+   - Amounts are whole naira; rounding leftovers go to one category (e.g. Savings)
+     so the parts always add up to the total.
+   - Open questions:
+       - Which categories and percentages? Use a known rule (e.g. 50/30/20)
+         or our own list?
+       - Should missing categories be created for the user automatically?
+       - Budgets have no per-category amounts today, so this needs a new table
+         (budget id, category id, planned amount) and a server route.
+       - Show planned vs actually spent per category on the budget's Analysis tab?
+
+3. Show/hide password (eye icon)
+   - Eye icon button inside every password field: login, sign-up, and the
+     Settings > Password page (all three of its fields).
+   - Tap to show the password as text, tap again to hide it. The icon switches
+     between "eye" and "eye with a slash".
+   - Button needs an accessible label ("Show password" / "Hide password"), at
+     least 40px tap target, and must not submit the form (type="button").
+   - Best done once in the shared input (src/components/ui/input.tsx) so every
+     password field gets it.

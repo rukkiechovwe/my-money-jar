@@ -1,13 +1,13 @@
 "use client";
+import dynamic from "next/dynamic";
+import DrawerLoading from "@/components/ui/DrawerLoading";
 
 import { ReactNode, useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import { BsArrowDownLeft, BsArrowUpRight, BsWallet2 } from "react-icons/bs";
 import { isWithinRange } from "@/lib/budget-math";
 import DashboardHeader from "@/components/layout/DashboardHeader";
 import DashboardWrapper from "@/components/layout/dashboardWrapper";
 import ActiveBudgets from "@/features/budgets/components/ActiveBudgets";
-import CreateBudgetDrawer from "@/features/budgets/components/CreateBudgetDrawer";
 import { useAuthStore } from "@/features/auth/useAuthStore";
 import PeriodPicker from "@/features/entries/components/PeriodPicker";
 import RecentTransactions from "@/features/entries/components/RecentTransactions";
@@ -24,6 +24,11 @@ import {
   periodFilter,
   thisMonthPeriod,
 } from "@/lib/format";
+
+const CreateBudgetDrawer = dynamic(() => import("@/features/budgets/components/CreateBudgetDrawer"), {
+  ssr: false,
+  loading: () => <DrawerLoading />,
+});
 
 type QuickAction = { label: string; icon: ReactNode; onClick: () => void };
 
@@ -75,11 +80,7 @@ const HomePage = () => {
   );
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+    <div className="motion-safe:animate-fadeIn"
     >
       <DashboardWrapper>
         <div className="relative w-full min-h-screen">
@@ -142,7 +143,7 @@ const HomePage = () => {
           setShow={setShowCreateBudget}
         />
       )}
-    </motion.div>
+    </div>
   );
 };
 

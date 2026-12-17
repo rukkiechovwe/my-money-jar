@@ -1,7 +1,6 @@
 import React from 'react';
 import BottomDrawer from '@/components/ui/BottomDrawer';
 import Button from '@/components/ui/button';
-import { motion } from 'framer-motion';
 import Input from '@/components/ui/input';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -32,12 +31,8 @@ export default function EditCategoryDrawer({ show, setShow, selectedCategory }: 
     resolver: yupResolver(createCategorySchema),
   });
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 90 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      className="h-[100dvh] w-full z-[40] inset-0 fixed bg-[#1c1c1c73] md:flex md:items-center md:justify-center md:p-6"
+    <div
+      className="motion-safe:animate-sheetUp h-[100dvh] w-full z-[40] inset-0 fixed bg-[#1c1c1c73] md:flex md:items-center md:justify-center md:p-6"
     >
       <BottomDrawer
         footer={
@@ -65,6 +60,6 @@ export default function EditCategoryDrawer({ show, setShow, selectedCategory }: 
           />
         </form>
       </BottomDrawer>
-    </motion.div>
+    </div>
   );
 }

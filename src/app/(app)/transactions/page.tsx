@@ -1,7 +1,6 @@
 "use client";
 
 import { Key, useMemo, useState } from "react";
-import { motion } from "framer-motion";
 import { Tab, Tabs } from "@nextui-org/react";
 import { BsChevronDown, BsPlus } from "react-icons/bs";
 import DashboardHeader from "@/components/layout/DashboardHeader";
@@ -101,10 +100,7 @@ export default function TransactionsPage() {
       : { label: "Add Expense", onClick: openAddExpense };
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.5 }}
+    <div className="motion-safe:animate-fadeIn"
     >
       <DashboardWrapper>
         <DashboardHeader
@@ -195,6 +191,6 @@ export default function TransactionsPage() {
       </DashboardWrapper>
 
       {forms}
-    </motion.div>
+    </div>
   );
 }

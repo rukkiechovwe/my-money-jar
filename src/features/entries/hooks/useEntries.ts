@@ -40,7 +40,6 @@ export function refreshMoneyQueries(queryClient: QueryClient) {
       "summary",
       "distribution",
       "insights",
-      "getBudgetStats",
       "getSingleBudget",
       "getAllBudgets",
     ].map((key) => queryClient.invalidateQueries({ queryKey: [key] })),

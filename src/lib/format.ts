@@ -86,6 +86,10 @@ export const formatPeriod = (period: Period) => {
   return `${day(from, "MMM d")} – ${day(to, "MMM d, yyyy")}`;
 };
 
+/** A start and end date as one short label, e.g. "Dec 6 – 12, 2026" or "December 2026". */
+export const formatDateRange = (from: string, to: string) =>
+  formatPeriod({ kind: "range", from, to });
+
 export const samePeriod = (a: Period, b: Period) => {
   const x = periodDates(a);
   const y = periodDates(b);

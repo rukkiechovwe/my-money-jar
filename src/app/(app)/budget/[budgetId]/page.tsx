@@ -1,4 +1,6 @@
 "use client";
+import dynamic from "next/dynamic";
+import DrawerLoading from "@/components/ui/DrawerLoading";
 import { Key, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -22,8 +24,12 @@ import BottomButton from "./_components/bottomButton";
 import useBudgetById from "@/features/budgets/hooks/useBudgetById";
 import useDuplicateBudget from "@/features/budgets/hooks/useDuplicateBudget";
 import BudgetActions from "@/features/budgets/components/BudgetActions";
-import CreateBudgetDrawer from "@/features/budgets/components/CreateBudgetDrawer";
 import DeleteBudgetModal from "@/features/budgets/components/DeleteBudgetModal";
+
+const CreateBudgetDrawer = dynamic(() => import("@/features/budgets/components/CreateBudgetDrawer"), {
+  ssr: false,
+  loading: () => <DrawerLoading />,
+});
 
 type TabKey = "expenses" | "income" | "analysis";
 

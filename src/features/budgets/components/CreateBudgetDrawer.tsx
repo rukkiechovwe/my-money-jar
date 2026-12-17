@@ -1,6 +1,5 @@
 'use client';
 
-import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { createBudgetSchema } from '@/lib/form-schemas';
@@ -8,8 +7,6 @@ import BottomDrawer from '@/components/ui/BottomDrawer';
 import Input from '@/components/ui/input';
 import Button from '@/components/ui/button';
 import useCreateBudget from '../hooks/useCreateBudget';
-import LoadingModal from '@/components/ui/LoadingModal';
-import { SuccessModal } from '@/components/ui/SuccessfulModal';
 import { CreateBudgetForm } from '@/types/budget';
 import { Dispatch, SetStateAction } from 'react';
 
@@ -37,13 +34,7 @@ const CreateBudgetDrawer = ({
   type,
   setTypeOfDrawer,
 }: Props) => {
-  const {
-    onSubmit,
-    showLoadingModal,
-    handleShowLoadingModal,
-    showSuccessModal,
-    handleShowSuccessModal,
-  } = useCreateBudget({
+  const { onSubmit, isSaving } = useCreateBudget({
     setShow,
     type,
     budgetId,
@@ -70,16 +61,12 @@ const CreateBudgetDrawer = ({
   const minEndDate = getDate(startDate);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 90 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      className="h-[100dvh] w-full z-[40] inset-0 fixed bg-[#1c1c1c73] md:flex md:items-center md:justify-center md:p-6"
+    <div
+      className="motion-safe:animate-sheetUp h-[100dvh] w-full z-[40] inset-0 fixed bg-[#1c1c1c73] md:flex md:items-center md:justify-center md:p-6"
     >
       <BottomDrawer
         footer={
-          <Button onClick={handleSubmit(onSubmit)} disabled={!isValid || !isDirty}>
+          <Button onClick={handleSubmit(onSubmit)} disabled={!isValid || !isDirty} loading={isSaving}>
             Proceed
           </Button>
         }
@@ -135,13 +122,7 @@ const CreateBudgetDrawer = ({
           </div>
         </form>
       </BottomDrawer>
-      <LoadingModal
-        text={type === 'edit' ? 'Please wait...' : 'Creating...'}
-        isOpen={showLoadingModal}
-        onClose={handleShowLoadingModal}
-      />
-      <SuccessModal isOpen={showSuccessModal} onClose={handleShowSuccessModal} />
-    </motion.div>
+    </div>
   );
 };
 

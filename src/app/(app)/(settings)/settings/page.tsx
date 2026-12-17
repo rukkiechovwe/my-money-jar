@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { BsChevronRight } from "react-icons/bs";
 import DashboardWrapper from "@/components/layout/dashboardWrapper";
 import DashboardHeader from "@/components/layout/DashboardHeader";
@@ -24,12 +23,8 @@ export default function Page() {
   const profile = userData?.profile;
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
-      className="pb-8"
+    <div
+      className="motion-safe:animate-fadeIn pb-8"
     >
       <DashboardWrapper>
         <DashboardHeader
@@ -85,6 +80,6 @@ export default function Page() {
           </Button>
         </div>
       </DashboardWrapper>
-    </motion.div>
+    </div>
   );
 }

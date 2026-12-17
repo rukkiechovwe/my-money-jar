@@ -1,6 +1,5 @@
 import React, { Dispatch, SetStateAction } from 'react';
 import BottomDrawer from '@/components/ui/BottomDrawer';
-import { motion } from 'framer-motion';
 import { BudgetCategory } from '@/types/budget';
 import Loader from '@/components/ui/loader';
 import cn from 'classnames';
@@ -26,12 +25,8 @@ export default function SelectCategoryDrawer({
   index,
 }: Props) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 90 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      className="h-[100dvh] w-full z-[40] inset-0 fixed bg-[#1c1c1c73] md:flex md:items-center md:justify-center md:p-6"
+    <div
+      className="motion-safe:animate-sheetUp h-[100dvh] w-full z-[40] inset-0 fixed bg-[#1c1c1c73] md:flex md:items-center md:justify-center md:p-6"
     >
       <BottomDrawer
         label="Select category"
@@ -67,6 +62,6 @@ export default function SelectCategoryDrawer({
           </div>
         )}
       </BottomDrawer>
-    </motion.div>
+    </div>
   );
 }

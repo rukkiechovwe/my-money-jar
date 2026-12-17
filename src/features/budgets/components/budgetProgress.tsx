@@ -20,7 +20,7 @@ export function BudgetStatusBadge({ totalIncome, totalExpenses }: { totalIncome:
   return (
     <span
       className={cn(
-        'text-2xs font-medium rounded-full px-2 py-0.5 whitespace-nowrap',
+        'text-xs font-medium rounded-full px-2 py-0.5 whitespace-nowrap',
         isOver ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-800',
       )}
     >

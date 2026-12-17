@@ -1,8 +1,18 @@
+import dynamic from "next/dynamic";
+import DrawerLoading from "@/components/ui/DrawerLoading";
 import { ComponentProps, useState } from "react";
-import AddManualExpenseDrawer from "@/features/entries/components/AddManualExpenseDrawer";
-import AddIncomeDrawer from "@/features/entries/components/AddIncomeDrawer";
 import { Expense, Income } from "@/types/budget";
 import { useCategoryOptions } from "./useEntries";
+
+const AddManualExpenseDrawer = dynamic(() => import("@/features/entries/components/AddManualExpenseDrawer"), {
+  ssr: false,
+  loading: () => <DrawerLoading />,
+});
+
+const AddIncomeDrawer = dynamic(() => import("@/features/entries/components/AddIncomeDrawer"), {
+  ssr: false,
+  loading: () => <DrawerLoading />,
+});
 
 type ExpenseFormProps = Omit<
   ComponentProps<typeof AddManualExpenseDrawer>,

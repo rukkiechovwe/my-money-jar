@@ -39,7 +39,7 @@ export default function AppPopover({
       <PopoverTrigger>{trigger}</PopoverTrigger>
       <PopoverContent
         className={cn(
-          'bg-white p-3 space-y-3 items-start text-xs text-gray-600',
+          'bg-white p-2 px-3 space-y-1 items-start text-xs text-gray-600',
           placement === 'bottom-end'
             ? 'rounded-none rounded-b-[10px] rounded-l-[10px] '
             : 'rounded-[10px]',

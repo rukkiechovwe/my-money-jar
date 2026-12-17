@@ -1,14 +1,19 @@
 'use client';
+import dynamic from "next/dynamic";
+import DrawerLoading from "@/components/ui/DrawerLoading";
 import { Suspense } from 'react';
-import { motion } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import Button from '@/components/ui/button';
 import Input from '@/components/ui/input';
 import Brand from '@/components/ui/brand';
-import SignupDrawer from '@/features/auth/components/SignupDrawer';
 import { loginSchema } from '@/lib/form-schemas';
 import useLogin, { LoginInputs } from '@/features/auth/hooks/useLogin';
+
+const SignupDrawer = dynamic(() => import("@/features/auth/components/SignupDrawer"), {
+  ssr: false,
+  loading: () => <DrawerLoading />,
+});
 
 const LoginPageFallback = () => (
   <div className="min-h-screen lg:min-h-0 pb-6">
@@ -40,12 +45,8 @@ const LoginPageContent = () => {
   });
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 90 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      className="min-h-screen lg:min-h-0 pb-6"
+    <div
+      className="motion-safe:animate-sheetUp min-h-screen lg:min-h-0 pb-6"
     >
       {/* Phone-only brand header. Desktop shows the brand panel from the layout. */}
       <div className="lg:hidden h-[200px] bg-app-gradient rounded-b-[32px] px-6 flex flex-col justify-end pb-8 gap-3">
@@ -99,7 +100,7 @@ const LoginPageContent = () => {
       {showSignupDrawer && (
         <SignupDrawer show={showSignupDrawer} setShow={setShowSignupDrawer} />
       )}
-    </motion.div>
+    </div>
   );
 };
 

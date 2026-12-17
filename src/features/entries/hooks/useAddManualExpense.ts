@@ -34,7 +34,6 @@ export default function useAddManualExpense({
   const queryClient = useQueryClient();
   const isEditing = !!expense;
 
-  const [showSuccessModal, setShowSuccessModal] = useState<boolean>(false);
   const [showCategoriesDrawer, setShowCategoriesDrawer] =
     useState<boolean>(false);
   const [selectedCategory, setSelectedCategory] =
@@ -57,7 +56,8 @@ export default function useAddManualExpense({
   const addManualExpenseMutation = useMutation({
     mutationFn: async (values: ExpensePayload) => api.post("/expenses", values),
     onSuccess: () => {
-      setShowSuccessModal(true);
+      setShow(false);
+      toast.success("Expense added");
       refreshBudget();
     },
     onError,
@@ -96,11 +96,6 @@ export default function useAddManualExpense({
     setShowCategoriesDrawer,
     selectedCategory,
     setSelectedCategory,
-    showSuccessModal,
-    handleCloseSuccessModal: () => {
-      setShowSuccessModal(false);
-      setShow(false);
-    },
     isSaving:
       addManualExpenseMutation.isPending || editExpenseMutation.isPending,
   };

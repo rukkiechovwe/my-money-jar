@@ -117,12 +117,14 @@ Open http://localhost:3000 and sign in with the demo account, or create your own
 | `npm run db:check` | Check the migration files are consistent |
 | `npm run db:studio` | Browse the database in Drizzle Studio |
 | `npm run db:seed` | Create the demo account and sample data |
+| `npm run user:reset-password` | Set a new password for an account (asks in the terminal) |
 
 ## Project structure
 
 ```
 drizzle/                 SQL migrations (commit these)
 scripts/seed.ts          Demo data command
+scripts/reset-password.ts  Set a new password for a locked-out account
 src/
   app/                   Routes only (pages, layouts, API routes)
     (auth)/              Login and terms pages

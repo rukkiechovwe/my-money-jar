@@ -20,6 +20,13 @@ const config: Config = {
         scaleAndFadeOut: 'scale-and-fade-out 75ms ease-out',
         slideUp: 'slide-up  300ms cubic-bezier(0.87, 0, 0.13, 1)',
         slideDown: 'slide-down 300ms cubic-bezier(0.87, 0, 0.13, 1)',
+        // Page fade-in and sheet slide-up (previously done with framer-motion).
+        fadeIn: 'fade-in 500ms ease-out',
+        sheetUp: 'sheet-up 300ms ease-out',
+      },
+      keyframes: {
+        'fade-in': { from: { opacity: '0' } },
+        'sheet-up': { from: { opacity: '0', transform: 'translateY(90px)' } },
       },
       colors: {
         white: '#FFFFFF',

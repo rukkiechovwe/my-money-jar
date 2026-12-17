@@ -1,10 +1,8 @@
 "use client";
 import cn from "classnames";
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode } from "react";
 import { CircularProgress } from "@nextui-org/react";
-import { useAuthStore } from "@/features/auth/useAuthStore";
 import { Budget } from "@/types/budget";
-import UserAvatar from "../ui/userAvatar";
 
 interface DashboardHeaderProp {
   title?: string;
@@ -32,16 +30,6 @@ const DashboardHeader = ({
   budgets,
   handleBudgetChange,
 }: DashboardHeaderProp) => {
-  const [scrolled, setScrolled] = useState<boolean>(false);
-  const { userData } = useAuthStore();
-  const profile = userData?.profile;
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 24);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
     <div className="px-page py-10">
       <div className="flex items-center justify-between gap-4">
@@ -89,6 +77,7 @@ const DashboardHeader = ({
 
         {actions}
       </div>
+      {children}
     </div>
   );
 };

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import cn from 'classnames';
 import { BsChevronRight } from 'react-icons/bs';
 import { Icons } from '@/components/icons';
+import { formatNaira } from '@/lib/format';
 import { BudgetStatusBadge, budgetProgress } from './budgetProgress';
 
 type Props = {
@@ -39,15 +40,15 @@ export default function BudgetItemHome({
           </Link>
         </div>
         <div className="px-4 space-y-2 w-full">
-          <div className="flex justify-between text-2xs text-gray-800 font-medium">
+          <div className="flex justify-between text-xs text-gray-600 font-medium">
             <p>
               Budget <br />
-              <span className="text-xs">₦ {totalIncome.toLocaleString()}</span>
+              <span className="text-sm text-gray-800">{formatNaira(totalIncome)}</span>
             </p>
             <p className="text-right">
-              Left to Spend <br />
-              <span className={cn('text-xs', isOver && 'text-red-600')}>
-                ₦ {leftToSpend.toLocaleString()}
+              Left to spend <br />
+              <span className={cn('text-sm text-gray-800', isOver && '!text-red-600')}>
+                {formatNaira(leftToSpend)}
               </span>
             </p>
           </div>

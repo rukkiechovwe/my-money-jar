@@ -3,7 +3,7 @@ import { clampDate } from '@/lib/budget-math';
 import api from '@/lib/api-client';
 import { loadError } from '@/lib/errors';
 import { ApiResponse } from '@/types/index';
-import { BudgetDetails, BudgetStats } from '@/types/budget';
+import { BudgetDetails } from '@/types/budget';
 import { localToday } from '@/lib/format';
 
 export default function useBudgetById({ budgetId }: { budgetId: string }) {
@@ -13,13 +13,6 @@ export default function useBudgetById({ budgetId }: { budgetId: string }) {
     queryKey: ['getSingleBudget', budgetId],
     queryFn: async () =>
       (await api.get<ApiResponse<BudgetDetails>>(`/budgets/${budgetId}`)).data,
-    enabled,
-  });
-
-  const statsQuery = useQuery({
-    queryKey: ['getBudgetStats', budgetId],
-    queryFn: async () =>
-      (await api.get<ApiResponse<BudgetStats>>(`/budgets/${budgetId}/stats`)).data,
     enabled,
   });
 
@@ -34,8 +27,5 @@ export default function useBudgetById({ budgetId }: { budgetId: string }) {
     isLoadingBudgetDetails: detailsQuery.isLoading,
     detailsError: loadError(detailsQuery),
     defaultEntryDate,
-    budgetStats: statsQuery.data?.data ?? { totalIncome: 0, totalExpense: 0, amountLeft: 0 },
-    isLoadingBudgetStats: statsQuery.isLoading,
-    statsError: loadError(statsQuery),
   };
 }

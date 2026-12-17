@@ -102,6 +102,7 @@ export default function IncomesList({
       renderActions={(income) => (
         <EntryActions
           label="Income"
+          itemName={income.name}
           onEdit={() => onEdit(income)}
           onDelete={() => deleteIncome.mutate(income.uid)}
           isDeleting={

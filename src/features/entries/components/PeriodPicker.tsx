@@ -1,12 +1,7 @@
 import { useState } from "react";
 import cn from "classnames";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-  RangeCalendar,
-} from "@nextui-org/react";
-import { parseDate } from "@internationalized/date";
+import dynamic from "next/dynamic";
+import { Popover, PopoverContent, PopoverTrigger } from "@nextui-org/react";
 import { BsCalendar3, BsChevronDown } from "react-icons/bs";
 import {
   Period,
@@ -20,6 +15,15 @@ import {
   shiftDay,
   shiftMonth,
 } from "@/lib/format";
+
+const loadCalendar = () => import("./PeriodCalendar");
+const PeriodCalendar = dynamic(loadCalendar, {
+  ssr: false,
+  // Same footprint as the calendar, so the popover doesn't jump when it arrives.
+  loading: () => (
+    <div className="w-[252px] h-[292px] rounded-xl bg-gray-50 animate-pulse" />
+  ),
+});
 
 type Shortcut = { label: string; period: Period | null };
 
@@ -104,9 +108,6 @@ export default function PeriodPicker(props: Props) {
 
   const label = period ? formatPeriod(period) : "Whole budget";
   const shown = period ? periodDates(period) : bounds;
-  const calendarValue = shown
-    ? { start: parseDate(shown.from), end: parseDate(shown.to) }
-    : null;
 
   return (
     <Popover placement="bottom-start" isOpen={isOpen} onOpenChange={setIsOpen}>
@@ -115,6 +116,9 @@ export default function PeriodPicker(props: Props) {
           type="button"
           className="inline-flex items-center gap-2 bg-white border border-gray-200 rounded-xl text-base font-medium text-black-800 py-2 pl-3 pr-3 hover:border-primary-300 focus:outline-none focus-visible:border-primary-400"
           aria-label={`Dates: ${label}. Change dates`}
+          // Start fetching the calendar as soon as the pointer is near.
+          onPointerEnter={loadCalendar}
+          onFocus={loadCalendar}
         >
           <BsCalendar3
             className="text-gray-500 shrink-0"
@@ -157,26 +161,10 @@ export default function PeriodPicker(props: Props) {
             })}
           </ul>
           <div className="p-2 flex justify-center">
-            <RangeCalendar
-              aria-label="Choose a start and end date"
-              color="primary"
-              value={calendarValue}
-              minValue={bounds ? parseDate(bounds.from) : undefined}
-              maxValue={bounds ? parseDate(bounds.to) : undefined}
-              onChange={(range) =>
-                choose({
-                  kind: "range",
-                  from: range.start.toString(),
-                  to: range.end.toString(),
-                })
-              }
-              classNames={{
-                base: "shadow-none border-0",
-                cellButton: [
-                  "data-[selection-start=true]:!bg-primary-600 data-[selection-start=true]:!text-white",
-                  "data-[selection-end=true]:!bg-primary-600 data-[selection-end=true]:!text-white",
-                ].join(" "),
-              }}
+            <PeriodCalendar
+              shown={shown}
+              bounds={bounds}
+              onPick={(from, to) => choose({ kind: "range", from, to })}
             />
           </div>
         </div>

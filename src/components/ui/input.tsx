@@ -47,7 +47,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           disabled={disabled}
           {...rest}
         />
-        {error && <p className="text-xs text-red-500 mt-1 capitalize">{error}</p>}
+        {error && <p className="text-xs text-red-500 mt-1">{error}</p>}
       </div>
     );
   },

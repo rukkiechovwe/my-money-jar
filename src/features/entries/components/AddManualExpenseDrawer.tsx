@@ -1,22 +1,26 @@
+import dynamic from "next/dynamic";
+import DrawerLoading from "@/components/ui/DrawerLoading";
 import { useState } from "react";
-import { motion } from "framer-motion";
 import BottomDrawer from "@/components/ui/BottomDrawer";
 import { useForm } from "react-hook-form";
 import Button from "@/components/ui/button";
 import Input from "@/components/ui/input";
 import { formatNairaInput, moneyInputProps } from "@/lib/money";
-import SelectCategoryDrawer from "@/features/categories/components/SelectCategoryDrawer";
 import { BudgetCategory, Expense } from "@/types/budget";
 import CategorySelectInput from "@/features/categories/components/categorySelectInput";
 import useAddManualExpense, { ExpenseForm } from "../hooks/useAddManualExpense";
 import { addManualExpenseSchema } from "@/lib/form-schemas";
 import { yupResolver } from "@hookform/resolvers/yup";
-import SuccessfulModal from "@/components/ui/SuccessfulModal";
 import BudgetSelect, {
   budgetDateProblem,
 } from "@/features/entries/components/BudgetSelect";
 import { useBudgetOptions } from "@/features/entries/hooks/useEntries";
 import { entryDateValue, formatNaira, localToday } from "@/lib/format";
+
+const SelectCategoryDrawer = dynamic(() => import("@/features/categories/components/SelectCategoryDrawer"), {
+  ssr: false,
+  loading: () => <DrawerLoading />,
+});
 
 interface Props {
   setShow: (i: boolean) => void;
@@ -44,8 +48,6 @@ const AddManualExpenseDrawer = ({
     setShowCategoriesDrawer,
     selectedCategory,
     setSelectedCategory,
-    showSuccessModal,
-    handleCloseSuccessModal,
     isSaving,
   } = useAddManualExpense({ setShow, categories, expense });
   const { budgets, isLoading: isLoadingBudgets } = useBudgetOptions();
@@ -77,12 +79,8 @@ const AddManualExpenseDrawer = ({
   });
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 90 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      className="h-[100dvh] w-full z-[40] inset-0 fixed bg-[#1c1c1c73] md:flex md:items-center md:justify-center md:p-6"
+    <div
+      className="motion-safe:animate-sheetUp h-[100dvh] w-full z-[40] inset-0 fixed bg-[#1c1c1c73] md:flex md:items-center md:justify-center md:p-6"
     >
       <BottomDrawer
         footer={
@@ -153,15 +151,9 @@ const AddManualExpenseDrawer = ({
               setSelectedCategory={setSelectedCategory}
             />
           )}
-
-          <SuccessfulModal
-            isOpen={showSuccessModal}
-            onClose={handleCloseSuccessModal}
-            title="Expense added"
-          />
         </form>
       </BottomDrawer>
-    </motion.div>
+    </div>
   );
 };
 

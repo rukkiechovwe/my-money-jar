@@ -235,7 +235,7 @@ export default function BottomNavigation() {
                   isActive ? 'text-primary-600' : 'text-gray-500',
                 )}
               >
-                <span>{item.icon(isActive)}</span>
+                <span aria-hidden>{item.icon(isActive)}</span>
                 <span>{item.name}</span>
               </Link>
             </li>

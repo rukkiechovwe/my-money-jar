@@ -25,7 +25,7 @@ export default function useEditCategory({
         queryClient.invalidateQueries({ queryKey: ['expenses'] }),
         queryClient.invalidateQueries({ queryKey: ['distribution'] }),
       ]);
-      toast.success('Category edited successfully');
+      toast.success('Category renamed');
       setShow(false);
     },
     onError: (error) => {

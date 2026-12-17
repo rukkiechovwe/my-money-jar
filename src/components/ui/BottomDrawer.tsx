@@ -1,7 +1,6 @@
 import { useRouter } from 'next/navigation';
 import React from 'react';
 import { BsChevronLeft, BsX } from 'react-icons/bs';
-import { motion } from 'framer-motion';
 import cn from 'classnames';
 
 interface IProps {
@@ -38,12 +37,9 @@ const BottomDrawer: React.FC<IProps> = ({
   if (!show) return null; // Render nothing if 'show' is false
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 90 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
+    <div
       className={cn(
+        'motion-safe:animate-sheetUp',
         // Bottom sheet on phones, centred dialog from tablet width up.
         'w-full z-[60] absolute bottom-0 left-0 right-0 bg-white rounded-t-3xl md:static md:max-w-lg md:rounded-3xl md:overflow-hidden md:shadow-2xl',
         className,
@@ -82,7 +78,7 @@ const BottomDrawer: React.FC<IProps> = ({
           <div className="w-full">{footer}</div>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 };
 

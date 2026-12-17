@@ -72,34 +72,3 @@ export default function SuccessfulModal({
     </Modal>
   );
 }
-
-type SuccessModalProps = {
-  isOpen: boolean;
-  onClose: () => void;
-};
-
-export const SuccessModal = ({ isOpen, onClose }: SuccessModalProps) => {
-  return (
-    <Modal
-      isOpen={isOpen}
-      placement="center"
-      onClose={onClose}
-      classNames={{
-        closeButton: 'hidden',
-      }}
-    >
-      <ModalContent className="p-6 rounded-[40px] max-w-[152px]">
-        {(onClose) => (
-          <>
-            <ModalHeader className="p-0">
-              <span className="mx-auto size-16 rounded-full bg-primary-100 text-primary-600 flex items-center justify-center"><BsCheckCircleFill size={32} /></span>
-            </ModalHeader>
-            <ModalBody className="p-0">
-              <p>Success 🎉</p>
-            </ModalBody>
-          </>
-        )}
-      </ModalContent>
-    </Modal>
-  );
-};

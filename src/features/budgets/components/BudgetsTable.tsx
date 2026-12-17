@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import cn from 'classnames';
 import { Budget } from '@/types/budget';
-import { formatNaira, formatPlainDate } from '@/lib/format';
+import { formatDateRange, formatNaira } from '@/lib/format';
 import { BudgetSpendBar, BudgetStatusBadge, budgetProgress } from './budgetProgress';
 
 type Props = {
@@ -70,7 +70,7 @@ export default function BudgetsTable({ budgets, renderActions }: Props) {
                   )}
                 </td>
                 <td className={cn(td, 'whitespace-nowrap text-black-800')}>
-                  {formatPlainDate(budget.startDate)} – {formatPlainDate(budget.endDate)}
+                  {formatDateRange(budget.startDate, budget.endDate)}
                 </td>
                 <td className={cn(td, 'text-right tabular-nums whitespace-nowrap text-black-800')}>
                   {formatNaira(income)}

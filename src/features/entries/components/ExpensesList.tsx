@@ -93,6 +93,7 @@ export default function ExpensesList({
       renderActions={(expense) => (
         <EntryActions
           label="Expense"
+          itemName={expense.narration}
           onEdit={() => onEdit(expense)}
           onDelete={() => deleteExpense.mutate(expense.uid)}
           isDeleting={

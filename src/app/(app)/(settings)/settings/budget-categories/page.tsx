@@ -1,13 +1,23 @@
 'use client';
+import dynamic from "next/dynamic";
+import DrawerLoading from "@/components/ui/DrawerLoading";
 import InnerPageHeader from '@/components/layout/innerPageHeader';
 import { BsPlus } from 'react-icons/bs';
 import LoadingModal from '@/components/ui/LoadingModal';
 import useBudgetCategories from '@/features/categories/hooks/useBudgetCategories';
 import Button from '@/components/ui/button';
-import CreateCategoryDrawer from '@/features/categories/components/CreateCategoryDrawer';
-import EditCategoryDrawer from '@/features/categories/components/EditCategoryDrawer';
 import { Icons } from '@/components/icons';
 import ErrorState from '@/components/ui/errorState';
+
+const CreateCategoryDrawer = dynamic(() => import("@/features/categories/components/CreateCategoryDrawer"), {
+  ssr: false,
+  loading: () => <DrawerLoading />,
+});
+
+const EditCategoryDrawer = dynamic(() => import("@/features/categories/components/EditCategoryDrawer"), {
+  ssr: false,
+  loading: () => <DrawerLoading />,
+});
 
 const Page = () => {
   const {

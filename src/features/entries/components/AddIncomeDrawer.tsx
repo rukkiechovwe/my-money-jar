@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import BottomDrawer from "@/components/ui/BottomDrawer";
@@ -66,12 +65,8 @@ export default function AddIncomeDrawer({
   });
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 90 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.3 }}
-      className="h-[100dvh] w-full z-[40] inset-0 fixed bg-[#1c1c1c73] md:flex md:items-center md:justify-center md:p-6"
+    <div
+      className="motion-safe:animate-sheetUp h-[100dvh] w-full z-[40] inset-0 fixed bg-[#1c1c1c73] md:flex md:items-center md:justify-center md:p-6"
     >
       <BottomDrawer
         footer={
@@ -129,6 +124,6 @@ export default function AddIncomeDrawer({
           />
         </form>
       </BottomDrawer>
-    </motion.div>
+    </div>
   );
 }

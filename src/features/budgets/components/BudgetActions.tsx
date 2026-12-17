@@ -29,7 +29,7 @@ export default function BudgetActions({ budgetName, onEdit, onDuplicate, onDelet
       onOpenChange={setIsOpen}
       trigger={
         <button
-          className="bg-gray-100 hover:bg-gray-200 rounded-full size-7 flex items-center justify-center text-gray-500"
+          className="bg-gray-100 hover:bg-gray-200 rounded-full size-10 shrink-0 flex items-center justify-center text-gray-500"
           aria-label={`${budgetName} actions`}
         >
           <BsThreeDotsVertical />
@@ -41,7 +41,7 @@ export default function BudgetActions({ budgetName, onEdit, onDuplicate, onDelet
           key={option.label}
           onClick={pick(option.onClick)}
           disabled={option.disabled}
-          className="block w-full text-left"
+          className="block w-full min-h-10 px-2 -mx-2 rounded-lg text-left text-sm hover:bg-gray-50 disabled:opacity-50"
         >
           {option.label}
         </button>

@@ -1,11 +1,11 @@
 "use client";
+import dynamic from "next/dynamic";
+import DrawerLoading from "@/components/ui/DrawerLoading";
 import { useState } from "react";
-import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { Skeleton } from "@nextui-org/react";
 import Button from "@/components/ui/button";
 import DashboardHeader from "@/components/layout/DashboardHeader";
-import CreateBudgetDrawer from "@/features/budgets/components/CreateBudgetDrawer";
 import DashboardWrapper from "@/components/layout/dashboardWrapper";
 import useBudgets from "@/features/budgets/hooks/useBudgets";
 import EmptyState from "@/components/ui/emptyState";
@@ -19,6 +19,11 @@ import DeleteBudgetModal from "@/features/budgets/components/DeleteBudgetModal";
 import { BsChevronDown, BsPieChart, BsWallet2, BsPlus } from "react-icons/bs";
 import AppPopover from "@/components/ui/popover";
 import { Icons } from "@/components/icons";
+
+const CreateBudgetDrawer = dynamic(() => import("@/features/budgets/components/CreateBudgetDrawer"), {
+  ssr: false,
+  loading: () => <DrawerLoading />,
+});
 
 const actions = [
   {
@@ -82,11 +87,7 @@ const BudgetPage = () => {
   );
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.5 }}
+    <div className="motion-safe:animate-fadeIn"
     >
       <DashboardWrapper>
         <div className="">
@@ -196,7 +197,7 @@ const BudgetPage = () => {
         budgetId={budgetId ?? ""}
         handleOpenSuccessfulModal={() => toast.success("Budget deleted")}
       />
-    </motion.div>
+    </div>
   );
 };
 

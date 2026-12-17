@@ -17,7 +17,7 @@ export default function useCreateCategory({
       createBudgetCategoryApi({ name }),
     onSuccess: async() => {
       await queryClient.invalidateQueries({ queryKey: ['getAllBudgetCategories'] });
-      toast.success('Category created successfully');
+      toast.success('Category added');
       setShow(false);
     },
     onError: (error) => {

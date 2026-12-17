@@ -2,6 +2,7 @@ import React, { ReactNode } from 'react';
 import { BsChevronRight } from 'react-icons/bs';
 import { Budget } from '@/types/budget';
 import Link from 'next/link';
+import { formatDateRange, formatNaira } from '@/lib/format';
 
 type Props = {
   budget: Budget;
@@ -32,9 +33,9 @@ export default function BudgetItem({ budget, incomeWidth, expenseWidth, actions 
       <div className="px-4 mt-[8px] flex flex-col gap-2 w-full">
         <div className="space-y-1">
           <h1 className="flex justify-between w-full text-gray-600">
-            <span className="text-2xs">Income</span>
+            <span className="text-xs">Income</span>
             <span className={`font-medium text-xs`}>
-              ₦ {budget?.totalIncome.toLocaleString()}
+              {formatNaira(budget.totalIncome)}
             </span>
           </h1>
           <div
@@ -49,8 +50,8 @@ export default function BudgetItem({ budget, incomeWidth, expenseWidth, actions 
 
         <div className="space-y-1">
           <p className="flex justify-between w-full text-gray-600">
-            <span className="text-2xs">Expenses</span>
-            <span className="font-medium text-xs">₦ {budget?.totalExpenses.toLocaleString()}</span>
+            <span className="text-xs">Expenses</span>
+            <span className="font-medium text-xs">{formatNaira(budget.totalExpenses)}</span>
           </p>
           <div
             style={{
@@ -64,7 +65,7 @@ export default function BudgetItem({ budget, incomeWidth, expenseWidth, actions 
       </div>
       <div className="w-full mt-1 border-t border-gray-200 pt-2 px-4 flex items-center justify-between gap-2">
         <span className="text-xs text-gray-500">
-          {budget?.startDate} – {budget?.endDate}
+          {formatDateRange(budget.startDate, budget.endDate)}
         </span>
         {/* A hint only: the whole card is already the link. */}
         <span className="flex gap-1 items-center text-primary-600 text-sm" aria-hidden>

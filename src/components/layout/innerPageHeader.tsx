@@ -32,7 +32,7 @@ const InnerPageHeader = ({
       <Link
         href={link}
         className={cn(
-          'rounded-full w-9 h-9 inline-flex justify-center items-center',
+          'rounded-full size-10 shrink-0 inline-flex justify-center items-center',
           isHeaderTransparent
             ? 'bg-[#FFFFFF1A] text-white'
             : isHeaderDark
