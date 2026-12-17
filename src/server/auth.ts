@@ -23,7 +23,7 @@ export function createAuth(db: Database) {
   }
 
   return betterAuth({
-    appName: "Expense tracker",
+    appName: "My Money Jar",
     secret,
     baseURL: process.env.BETTER_AUTH_URL,
     database: drizzleAdapter(db, { provider: "pg", schema }),

@@ -1,7 +1,7 @@
 import cn from 'classnames';
 import { BsWallet2 } from 'react-icons/bs';
 
-export const APP_NAME = 'Expense tracker';
+export const APP_NAME = 'My Money Jar';
 
 type Props = { className?: string; inverted?: boolean };
 

@@ -17,7 +17,7 @@ export default function SideNavigation() {
   return (
     <aside className="hidden lg:flex fixed inset-y-0 left-0 z-30 w-64 flex-col border-r border-gray-200 bg-white">
       <div className="px-6 py-7">
-        <Link href="/home" aria-label="Expense tracker home">
+        <Link href="/home" aria-label="My Money Jar home">
           <Brand />
         </Link>
       </div>

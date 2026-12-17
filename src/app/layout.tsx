@@ -1,18 +1,18 @@
-import type { Metadata, Viewport } from 'next';
-import { NextUIProvider } from '@nextui-org/system';
-import { Toaster } from 'react-hot-toast';
-import { sans } from '@/fonts';
-import ReactQueryProvider from '@/lib/query-client';
-import OfflineBanner from '@/components/layout/OfflineBanner';
-import './globals.css';
+import type { Metadata, Viewport } from "next";
+import { NextUIProvider } from "@nextui-org/system";
+import { Toaster } from "react-hot-toast";
+import { sans } from "@/fonts";
+import ReactQueryProvider from "@/lib/query-client";
+import OfflineBanner from "@/components/layout/OfflineBanner";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: 'Expense tracker',
-  description: 'Plan budgets and track your expenses.',
+  title: "My Money Jar",
+  description: "Plan your budget and track your expenses.",
 };
 
 export const viewport: Viewport = {
-  themeColor: '#7C3AED',
+  themeColor: "#7C3AED",
 };
 
 export default function RootLayout({
@@ -26,9 +26,7 @@ export default function RootLayout({
         <NextUIProvider className="w-full">
           <Toaster position="top-right" reverseOrder={false} />
           <OfflineBanner />
-          <ReactQueryProvider>
-            {children}
-          </ReactQueryProvider>
+          <ReactQueryProvider>{children}</ReactQueryProvider>
         </NextUIProvider>
       </body>
     </html>

@@ -40,3 +40,17 @@ TODO — features to build later
      least 40px tap target, and must not submit the form (type="button").
    - Best done once in the shared input (src/components/ui/input.tsx) so every
      password field gets it.
+
+4. Category icons
+   - Every category shows an icon (in lists, the category picker, expense rows,
+     the Analysis "By category" bars, and Settings > Budget Categories).
+   - Adding a new category opens a grid of icon options to pick from
+     (e.g. food, transport, rent/house, electricity, savings, subscriptions,
+     shopping, health, education, gifts, entertainment, other).
+     Renaming a category also lets the user change its icon.
+   - Default categories get sensible icons automatically; existing categories
+     without one get a fallback icon.
+   - Needs a new "icon" column on categories (store an icon name, not an
+     image), a migration, and the API to accept and return it (only names
+     from the allowed list).
+   - Fits with item 2 (suggested budget split), which uses the same categories.
